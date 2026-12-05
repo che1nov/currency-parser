@@ -1,0 +1,25 @@
+syntax = "proto3";
+package rates.v1;
+option java_package = "ru.study.rates.grpc.generated";
+option java_multiple_files = true;
+
+service RateCollection {
+  rpc Collect (CollectRequest) returns (CollectReply);
+}
+message CollectRequest { string date = 1; }
+message CollectReply {
+  string date = 1;
+  string source = 2;
+  repeated Rate rates = 3;
+}
+message Rate {
+  string currency = 1;
+  string name = 2;
+  string rate = 3;
+  string previous_rate = 4;
+  string change = 5;
+  string change_percent = 6;
+  string effective_date = 7;
+  string previous_effective_date = 8;
+  string fetched_at = 9;
+}

@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import ru.study.rates.adapter.CbrClient;
 import ru.study.rates.adapter.CollectionJournal;
 import ru.study.rates.model.Currency;
 import ru.study.rates.model.CurrencyRate;
@@ -34,7 +33,7 @@ public class RateController {
     public CollectionResponse collect(@RequestBody CollectRequest request) {
         LocalDate date = request.date() == null ? collector.today() : request.date();
         var rates = collector.collect(date, request.sourceUrl());
-        return new CollectionResponse("SUCCEEDED", date, rates.size(), CbrClient.SOURCE_URL,
+        return new CollectionResponse("SUCCEEDED", date, rates.size(), collector.sourceDescription(),
                 rates.stream().map(RateResponse::from).toList());
     }
 
@@ -59,6 +58,11 @@ public class RateController {
     @GetMapping("/api/journal")
     public CollectionJournal.Health journal() {
         return journal.health();
+    }
+
+    @GetMapping("/api/source")
+    public java.util.Map<String, String> source() {
+        return java.util.Map.of("description", collector.sourceDescription());
     }
 
     @GetMapping("/api/currencies")

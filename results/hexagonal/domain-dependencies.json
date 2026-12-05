@@ -1,0 +1,14 @@
+{
+  "compiledSources": [
+    "src/main/java/ru/study/rates/domain/CollectRates.java",
+    "src/main/java/ru/study/rates/domain/SourceException.java",
+    "src/main/java/ru/study/rates/domain/port/RateResultPublisher.java",
+    "src/main/java/ru/study/rates/domain/port/RateSource.java",
+    "src/main/java/ru/study/rates/model/Currency.java",
+    "src/main/java/ru/study/rates/model/CurrencyRate.java",
+    "src/main/java/ru/study/rates/model/RateSnapshot.java"
+  ],
+  "classpath": "",
+  "javaRelease": 17,
+  "jdeps": "domain-only -> java.base"
+}

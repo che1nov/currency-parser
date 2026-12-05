@@ -1,4 +1,4 @@
-package ru.study.rates.adapter;
+package ru.study.rates.domain;
 
 public class SourceException extends RuntimeException {
     public SourceException(String message) { super(message); }

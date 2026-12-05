@@ -18,7 +18,7 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import ru.study.rates.adapter.CbrClient;
-import ru.study.rates.adapter.SourceException;
+import ru.study.rates.domain.SourceException;
 import ru.study.rates.model.Currency;
 import ru.study.rates.model.RateSnapshot;
 import ru.study.rates.repository.RateRepository;

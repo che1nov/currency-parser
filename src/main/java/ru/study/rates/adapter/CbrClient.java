@@ -1,5 +1,7 @@
 package ru.study.rates.adapter;
 
+import ru.study.rates.domain.SourceException;
+
 import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
 import java.math.RoundingMode;

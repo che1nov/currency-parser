@@ -9,7 +9,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
-import ru.study.rates.adapter.SourceException;
+import ru.study.rates.domain.SourceException;
 import ru.study.rates.service.CollectionBusyException;
 
 @RestControllerAdvice

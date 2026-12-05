@@ -1,0 +1,118 @@
+{
+  "browser": "26.11.0.0",
+  "fixtureLabelVisible": true,
+  "rest": {
+    "status": 200,
+    "body": {
+      "state": "SUCCEEDED",
+      "date": "2024-03-05",
+      "savedCount": 5,
+      "sourceUrl": "file:configured-directory (учебные данные в file-demo)",
+      "rates": [
+        {
+          "date": "2024-03-05",
+          "currency": "USD",
+          "name": "Доллар США",
+          "baseCurrency": "RUB",
+          "effectiveDate": "2024-03-05",
+          "previousEffectiveDate": "2024-03-04",
+          "rate": 102,
+          "previousRate": 100,
+          "change": 2,
+          "changePercent": 2,
+          "fetchedAt": "2026-12-05T16:53:12.004602Z"
+        },
+        {
+          "date": "2024-03-05",
+          "currency": "EUR",
+          "name": "Евро",
+          "baseCurrency": "RUB",
+          "effectiveDate": "2024-03-05",
+          "previousEffectiveDate": "2024-03-04",
+          "rate": 109,
+          "previousRate": 110,
+          "change": -1,
+          "changePercent": -0.909091,
+          "fetchedAt": "2026-12-05T16:53:12.004602Z"
+        },
+        {
+          "date": "2024-03-05",
+          "currency": "CNY",
+          "name": "Юань",
+          "baseCurrency": "RUB",
+          "effectiveDate": "2024-03-05",
+          "previousEffectiveDate": "2024-03-04",
+          "rate": 13,
+          "previousRate": 13,
+          "change": 0,
+          "changePercent": 0,
+          "fetchedAt": "2026-12-05T16:53:12.004602Z"
+        },
+        {
+          "date": "2024-03-05",
+          "currency": "GBP",
+          "name": "Фунт стерлингов",
+          "baseCurrency": "RUB",
+          "effectiveDate": "2024-03-05",
+          "previousEffectiveDate": "2024-03-04",
+          "rate": 132,
+          "previousRate": 130,
+          "change": 2,
+          "changePercent": 1.538462,
+          "fetchedAt": "2026-12-05T16:53:12.004602Z"
+        },
+        {
+          "date": "2024-03-05",
+          "currency": "JPY",
+          "name": "Иена",
+          "baseCurrency": "RUB",
+          "effectiveDate": "2024-03-05",
+          "previousEffectiveDate": "2024-03-04",
+          "rate": 0.66,
+          "previousRate": 0.65,
+          "change": 0.01,
+          "changePercent": 1.538462,
+          "fetchedAt": "2026-12-05T16:53:12.004602Z"
+        }
+      ]
+    }
+  },
+  "saved": [
+    {
+      "date": "2024-03-05",
+      "currency": "USD",
+      "name": "Доллар США",
+      "baseCurrency": "RUB",
+      "effectiveDate": "2024-03-05",
+      "previousEffectiveDate": "2024-03-04",
+      "rate": 102,
+      "previousRate": 100,
+      "change": 2,
+      "changePercent": 2,
+      "fetchedAt": "2026-12-05T16:53:12.050104Z"
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:18088/api/source",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18088/api/collect",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18088/api/jobs",
+      "status": 202
+    },
+    {
+      "url": "http://127.0.0.1:18088/api/jobs/27f3aeb3-1139-435c-bd6b-4c556b33876c",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18088/answer?date=2024-03-05&currency=USD",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

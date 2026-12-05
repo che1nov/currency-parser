@@ -1,0 +1,25 @@
+{
+  "effectiveDate": "2024-03-04",
+  "quotes": {
+    "USD": {
+      "name": "Доллар США",
+      "rublesPerUnit": 100
+    },
+    "EUR": {
+      "name": "Евро",
+      "rublesPerUnit": 110
+    },
+    "CNY": {
+      "name": "Юань",
+      "rublesPerUnit": 13
+    },
+    "GBP": {
+      "name": "Фунт стерлингов",
+      "rublesPerUnit": 130
+    },
+    "JPY": {
+      "name": "Иена",
+      "rublesPerUnit": 0.65
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "source": "Bundled educational JSON fixtures; no CBR requests in file-demo",
+  "grpcResponse": {
+    "date": "2024-03-05",
+    "source": "file:configured-directory (учебные данные в file-demo)",
+    "rates": [
+      {
+        "currency": "USD",
+        "name": "Доллар США",
+        "rate": "102",
+        "previousRate": "100",
+        "change": "2",
+        "changePercent": "2.000000",
+        "effectiveDate": "2024-03-05",
+        "previousEffectiveDate": "2024-03-04",
+        "fetchedAt": "2026-12-05T16:53:13.350594Z"
+      },
+      {
+        "currency": "EUR",
+        "name": "Евро",
+        "rate": "109",
+        "previousRate": "110",
+        "change": "-1",
+        "changePercent": "-0.909091",
+        "effectiveDate": "2024-03-05",
+        "previousEffectiveDate": "2024-03-04",
+        "fetchedAt": "2026-12-05T16:53:13.350594Z"
+      },
+      {
+        "currency": "CNY",
+        "name": "Юань",
+        "rate": "13",
+        "previousRate": "13",
+        "change": "0",
+        "changePercent": "0.000000",
+        "effectiveDate": "2024-03-05",
+        "previousEffectiveDate": "2024-03-04",
+        "fetchedAt": "2026-12-05T16:53:13.350594Z"
+      },
+      {
+        "currency": "GBP",
+        "name": "Фунт стерлингов",
+        "rate": "132",
+        "previousRate": "130",
+        "change": "2",
+        "changePercent": "1.538462",
+        "effectiveDate": "2024-03-05",
+        "previousEffectiveDate": "2024-03-04",
+        "fetchedAt": "2026-12-05T16:53:13.350594Z"
+      },
+      {
+        "currency": "JPY",
+        "name": "Иена",
+        "rate": "0.66",
+        "previousRate": "0.65",
+        "change": "0.01",
+        "changePercent": "1.538462",
+        "effectiveDate": "2024-03-05",
+        "previousEffectiveDate": "2024-03-04",
+        "fetchedAt": "2026-12-05T16:53:13.350594Z"
+      }
+    ]
+  },
+  "restAndGrpcValuesMatch": true,
+  "invalidDate": "ERROR:\n  Code: InvalidArgument\n  Message: Некорректная дата; формат YYYY-MM-DD",
+  "missingFile": "ERROR:\n  Code: Unavailable\n  Message: Нет корректного файла курсов за 2024-03-06",
+  "grpcLog": [
+    "2026-12-05T20:53:13.358+04:00  INFO 75873 --- [currency-parser] [ault-executor-0] ru.study.rates.grpc.GrpcCallLog          : grpc method=rates.v1.RateCollection/Collect status=OK durationMs=14",
+    "2026-12-05T20:53:13.377+04:00  INFO 75873 --- [currency-parser] [ault-executor-0] ru.study.rates.grpc.GrpcCallLog          : grpc method=rates.v1.RateCollection/Collect status=INVALID_ARGUMENT durationMs=0",
+    "2026-12-05T20:53:13.392+04:00  INFO 75873 --- [currency-parser] [ault-executor-0] ru.study.rates.grpc.GrpcCallLog          : grpc method=rates.v1.RateCollection/Collect status=UNAVAILABLE durationMs=2"
+  ]
+}

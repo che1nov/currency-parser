@@ -42,7 +42,7 @@
   <section class="card">
     <h2>Курсы к рублю</h2>
     <div class="scroll"><table><thead><tr><th>Валюта</th><th>Название</th><th>Рублей за единицу</th><th>Изменение за день</th></tr></thead><tbody id="rates"><tr><td colspan="4">Запустите сбор, чтобы получить данные.</td></tr></tbody></table></div>
-    <p class="note">Изменение рассчитывается относительно предыдущего календарного дня. Сбор использует настоящий источник ЦБ РФ и требует подключения к интернету.</p>
+    <p id="source-note" class="note">Изменение рассчитывается относительно предыдущего календарного дня. Сбор использует настоящий источник ЦБ РФ и требует подключения к интернету.</p>
   </section>
   <section class="card">
     <h2>Результаты этого сеанса</h2>
@@ -54,6 +54,12 @@
 const $ = id => document.getElementById(id);
 const utf8 = text => new TextEncoder().encode(text).length;
 const history = [];
+fetch('/api/source').then(response => response.json()).then(source => {
+  if (source.description.startsWith('file:')) {
+    document.querySelector('.eyebrow').textContent = 'Файловый источник · демонстрационный режим';
+    document.getElementById('source-note').textContent = 'Источник: файлы. В профиле file-demo используются учебные значения, а не реальные курсы ЦБ. Дата демонстрации: 05.03.2024.';
+  }
+}).catch(() => {});
 let active = null;
 $('date').max = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'}).format(new Date());
 

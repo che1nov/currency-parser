@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.Test;
-import ru.study.rates.adapter.SourceException;
+import ru.study.rates.domain.SourceException;
 import ru.study.rates.service.CollectionBusyException;
 import ru.study.rates.service.RateCollectionService;
 import static org.assertj.core.api.Assertions.*;

@@ -35,7 +35,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
 import ru.study.rates.adapter.CbrClient;
 import ru.study.rates.adapter.FileRateStore;
-import ru.study.rates.adapter.SourceException;
+import ru.study.rates.domain.SourceException;
 import ru.study.rates.model.Currency;
 import ru.study.rates.model.RateSnapshot;
 import ru.study.rates.repository.RateRepository;

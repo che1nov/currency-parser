@@ -9,3 +9,5 @@ __pycache__/
 /results/delivery/*.log
 
 /results/cache/*.log
+
+/results/hexagonal/*.log

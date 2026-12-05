@@ -1,5 +1,7 @@
 package ru.study.rates.adapter;
 
+import ru.study.rates.domain.SourceException;
+
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.time.LocalDate;
