@@ -55,7 +55,10 @@ const $ = id => document.getElementById(id);
 const utf8 = text => new TextEncoder().encode(text).length;
 const history = [];
 fetch('/api/source').then(response => response.json()).then(source => {
-  if (source.description.startsWith('file:')) {
+  if (source.description === 'local:synthetic-xml') {
+    document.querySelector('.eyebrow').textContent = 'Нагрузочный стенд';
+    $('source-note').textContent = 'Курсы сгенерированы для теста. Для расчётов используйте официальный источник.';
+  } else if (source.description.startsWith('file:')) {
     document.querySelector('.eyebrow').textContent = 'Файловый источник · демонстрационный режим';
     document.getElementById('source-note').textContent = 'Источник: файлы. В профиле file-demo используются учебные значения, а не реальные курсы ЦБ. Дата демонстрации: 05.03.2024.';
   }

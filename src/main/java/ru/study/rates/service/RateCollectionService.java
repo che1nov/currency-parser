@@ -7,8 +7,8 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.concurrent.locks.ReentrantLock;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -31,9 +31,9 @@ public class RateCollectionService {
     private final Clock clock;
     private final FileRateStore fileStore;
     private final CollectionJournal journal;
-    private final ReentrantLock collectionLock = new ReentrantLock();
-    private final AtomicReference<CollectionStatus> status = new AtomicReference<>(
-            new CollectionStatus("IDLE", null, null, null, null, 0, null, null));
+    // Two dates occupy the four HTTP workers. No lock is held during I/O.
+    private final Map<LocalDate, Instant> active = new LinkedHashMap<>();
+    private CollectionStatus last = new CollectionStatus("IDLE", null, null, null, null, 0, null, null);
 
     public RateCollectionService(MeterRegistry meters, CbrClient client, CollectRates useCase, Clock clock,
                                  FileRateStore fileStore, CollectionJournal journal,
@@ -61,14 +61,12 @@ public class RateCollectionService {
             throw new IllegalArgumentException("В файловом режиме не передавайте sourceUrl");
         }
         if ("cbr".equals(sourceMode)) client.validateSource(sourceUrl);
-        if (!collectionLock.tryLock()) {
+        var startedAt = clock.instant();
+        if (!reserve(date, startedAt)) {
             meters.counter("rates.collections.rejected").increment();
             throw new CollectionBusyException();
         }
         var sample = Timer.start(meters);
-        var startedAt = clock.instant();
-        var lastSuccess = status.get().lastSuccessAt();
-        status.set(new CollectionStatus("RUNNING", date, startedAt, null, lastSuccess, 0, null, null));
         try (var stage = new Stage("rates.collect")) {
             log.info("Collecting rates date={}", date);
             journal.record(startedAt, "STARTED", date, 0);
@@ -80,20 +78,19 @@ public class RateCollectionService {
             }
             meters.counter("rates.collections", "outcome", "success").increment();
             var completedAt = clock.instant();
-            status.set(new CollectionStatus("SUCCEEDED", date, startedAt, completedAt, completedAt,
-                    rates.size(), null, snapshotError));
+            finish(date, startedAt, completedAt, rates.size(), null, snapshotError);
             journal.record(completedAt, "SUCCEEDED", date, rates.size());
             log.info("Rates saved date={} count={}", date, rates.size());
             return rates;
         } catch (RuntimeException ex) {
             meters.counter("rates.collections", "outcome", "error").increment();
             String message = ex instanceof SourceException ? ex.getMessage() : "Не удалось сохранить курсы";
-            status.set(new CollectionStatus("FAILED", date, startedAt, clock.instant(), lastSuccess, 0, message, null));
+            finish(date, startedAt, clock.instant(), 0, message, null);
             journal.record(clock.instant(), "FAILED", date, 0);
             log.error("Collection failed date={}", date, ex);
             throw ex;
         } finally {
-            collectionLock.unlock();
+            release(date);
             sample.stop(meters.timer("rates.parse"));
         }
     }
@@ -110,8 +107,25 @@ public class RateCollectionService {
         }
     }
 
-    public CollectionStatus status() {
-        return status.get();
+    private synchronized boolean reserve(LocalDate date, Instant start) {
+        return active.size() < 2 && active.putIfAbsent(date, start) == null;
+    }
+
+    private synchronized void release(LocalDate date) {
+        active.remove(date);
+    }
+
+    private synchronized void finish(LocalDate date, Instant start, Instant end, int count,
+                                     String error, String snapshotError) {
+        last = new CollectionStatus(error == null ? "SUCCEEDED" : "FAILED", date, start, end,
+                error == null ? end : last.lastSuccessAt(), count, error, snapshotError);
+    }
+
+    public synchronized CollectionStatus status() {
+        if (active.isEmpty()) return last;
+        var running = active.entrySet().iterator().next();
+        return new CollectionStatus("RUNNING", running.getKey(), running.getValue(), null,
+                last.lastSuccessAt(), 0, null, null);
     }
 
     public LocalDate today() {

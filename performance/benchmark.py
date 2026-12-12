@@ -1,4 +1,5 @@
 import os
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -15,3 +16,8 @@ with open(f'target/jmh-{phase}.log','w') as log:
     subprocess.run(['java','-cp',cp,'org.openjdk.jmh.Main','ParseBenchmark','-prof','gc',
                     '-rf','json','-rff',str(out/'jmh.json'),'-foe','true'],
                    stdout=log, stderr=subprocess.STDOUT,check=True)
+
+results = json.loads((out/'jmh.json').read_text())
+for row in results:
+    row['jvm'] = 'java'
+(out/'jmh.json').write_text(json.dumps(results,indent=2)+'\n')

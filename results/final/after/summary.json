@@ -1,0 +1,32 @@
+{
+  "seconds": 34.964,
+  "startMs": 1797048151057,
+  "endMs": 1797048186021,
+  "GET answer": {
+    "status": {
+      "200": 31574
+    },
+    "ok": 31574,
+    "okPerSecond": 903.0431300766503,
+    "okMeanMs": 0.29521124976246277,
+    "okP95Ms": 1
+  },
+  "POST collect": {
+    "status": {
+      "200": 2010
+    },
+    "ok": 2010,
+    "okPerSecond": 57.48770163596843,
+    "okMeanMs": 16.617412935323383,
+    "okP95Ms": 19
+  },
+  "parseMeanMs": 16.16205013283582,
+  "committedRows": 10050,
+  "gc": {
+    "pauses": 36,
+    "perSecond": 1.0296304770621212,
+    "totalMs": 45.742000000000004,
+    "maxMs": 2.476,
+    "full": 0
+  }
+}

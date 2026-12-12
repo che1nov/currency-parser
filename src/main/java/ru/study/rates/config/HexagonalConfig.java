@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ResourceLoader;
-import org.springframework.transaction.support.TransactionTemplate;
+import ru.study.rates.service.Stage;
 import ru.study.rates.adapter.CbrClient;
 import ru.study.rates.adapter.CbrRateSource;
 import ru.study.rates.adapter.FileRateSource;
@@ -32,17 +32,17 @@ public class HexagonalConfig {
         return new FileRateSource(loader, mapper, directory);
     }
     @Bean
-    RateResultPublisher ratePublisher(RateRepository repository, TransactionTemplate transaction) {
-        return new JdbcRatePublisher(repository, transaction);
+    RateResultPublisher ratePublisher(RateRepository repository) {
+        return new JdbcRatePublisher(repository);
     }
     @Bean
     CollectRates collectRates(RateSource source, RateResultPublisher publisher, Clock clock) {
         return new CollectRates(date -> {
-            try (var stage = new ru.study.rates.service.Stage("rates.load")) {
+            try (var stage = new Stage("rates.load")) {
                 return source.load(date);
             }
         }, rates -> {
-            try (var stage = new ru.study.rates.service.Stage("rates.commit")) {
+            try (var stage = new Stage("rates.commit")) {
                 publisher.publish(rates);
             }
         }, clock);

@@ -1,6 +1,14 @@
 package ru.study.rates.adapter;
 
 import ru.study.rates.domain.SourceException;
+import ru.study.rates.service.Stage;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.ParserConfigurationException;
+import java.util.Map;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import java.io.ByteArrayInputStream;
 import java.math.BigDecimal;
@@ -32,6 +40,9 @@ public class CbrClient {
     private static final DateTimeFormatter XML_DATE = DateTimeFormatter.ofPattern("dd.MM.uuuu")
             .withResolverStyle(ResolverStyle.STRICT);
     private static final Logger log = LoggerFactory.getLogger(CbrClient.class);
+    private static final Map<String, Currency> SUPPORTED = Arrays.stream(Currency.values())
+            .collect(Collectors.toUnmodifiableMap(Currency::name, c -> c));
+    private final ThreadLocal<DocumentBuilder> builders = ThreadLocal.withInitial(CbrClient::newBuilder);
     private final RestTemplate restTemplate;
     private final boolean replay;
 
@@ -39,9 +50,9 @@ public class CbrClient {
         this(cbrRestTemplate, false);
     }
 
-    @org.springframework.beans.factory.annotation.Autowired
+    @Autowired
     public CbrClient(RestTemplate cbrRestTemplate,
-                     @org.springframework.beans.factory.annotation.Value("${collector.replay:false}") boolean replay) {
+                     @Value("${collector.replay:false}") boolean replay) {
         this.restTemplate = cbrRestTemplate;
         this.replay = replay;
     }
@@ -76,19 +87,19 @@ public class CbrClient {
         log.info("Fetching CBR rates date={}", date);
         try {
             byte[] body;
-            try (var stage = new ru.study.rates.service.Stage("source.http")) {
+            try (var stage = new Stage("source.http")) {
                 body = restTemplate.execute(uri, HttpMethod.GET, null, response -> {
-                if (!response.getStatusCode().is2xxSuccessful()) {
-                    throw new SourceException("ЦБ РФ вернул неожиданный HTTP-статус");
-                }
-                byte[] bytes = response.getBody().readNBytes(MAX_XML_BYTES + 1);
-                if (bytes.length > MAX_XML_BYTES) {
-                    throw new SourceException("Ответ ЦБ РФ превышает допустимый размер");
-                }
-                return bytes;
-            });
+                    if (!response.getStatusCode().is2xxSuccessful()) {
+                        throw new SourceException("ЦБ РФ вернул неожиданный HTTP-статус");
+                    }
+                    byte[] bytes = response.getBody().readNBytes(MAX_XML_BYTES + 1);
+                    if (bytes.length > MAX_XML_BYTES) {
+                        throw new SourceException("Ответ ЦБ РФ превышает допустимый размер");
+                    }
+                    return bytes;
+                });
             }
-            try (var stage = new ru.study.rates.service.Stage("source.xml")) {
+            try (var stage = new Stage("source.xml")) {
                 return parse(body, date);
             }
         } catch (SourceException ex) {
@@ -98,7 +109,7 @@ public class CbrClient {
         }
     }
 
-    RateSnapshot parse(byte[] xml, LocalDate requestedDate) throws Exception {
+    private static DocumentBuilder createBuilder() throws ParserConfigurationException {
         var factory = DocumentBuilderFactory.newInstance();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
@@ -112,7 +123,25 @@ public class CbrClient {
             @Override
             public void fatalError(SAXParseException ex) throws SAXParseException { throw ex; }
         });
-        var root = builder.parse(new ByteArrayInputStream(xml)).getDocumentElement();
+        return builder;
+    }
+
+    private static DocumentBuilder newBuilder() {
+        try {
+            return createBuilder();
+        } catch (ParserConfigurationException ex) {
+            throw new IllegalStateException("Не удалось настроить безопасный разбор XML", ex);
+        }
+    }
+
+    RateSnapshot parse(byte[] xml, LocalDate requestedDate) throws Exception {
+        Element root;
+        try {
+            root = builders.get().parse(new ByteArrayInputStream(xml)).getDocumentElement();
+        } catch (Exception ex) {
+            builders.remove();
+            throw ex;
+        }
         if (!"ValCurs".equals(root.getTagName())) {
             throw new SourceException("В ответе ЦБ РФ отсутствует ValCurs");
         }
@@ -122,14 +151,10 @@ public class CbrClient {
         }
         var quotes = new EnumMap<Currency, RateSnapshot.Quote>(Currency.class);
         var nodes = root.getElementsByTagName("Valute");
-        for (int i = 0; i < nodes.getLength(); i++) {
+        for (int i = 0, size = nodes.getLength(); i < size; i++) {
             var element = (Element) nodes.item(i);
-            Currency currency;
-            try {
-                currency = Currency.valueOf(text(element, "CharCode"));
-            } catch (IllegalArgumentException ex) {
-                continue; // ЦБ публикует больше валют, чем поддерживает приложение.
-            }
+            Currency currency = SUPPORTED.get(text(element, "CharCode"));
+            if (currency == null) continue;
             var nominal = decimal(text(element, "Nominal"));
             var value = decimal(text(element, "Value"));
             if (nominal.signum() <= 0 || value.signum() <= 0) {

@@ -1,0 +1,27 @@
+JVM CPU fraction DoubleSummaryStatistics{count=34, sum=4,146584, min=0,089109, average=0,121958, max=0,220297}
+Execution samples 139
+ru.study.rates.adapter.CbrClient.fetch 17
+ru.study.rates.web.RateController.answer 15
+ru.study.rates.service.RateQueryService$$SpringCGLIB$$0.find 15
+ru.study.rates.repository.RateRepository$$SpringCGLIB$$0.findByKey 12
+ru.study.rates.service.RateQueryService.find 12
+ru.study.rates.adapter.CbrRateSource$$Lambda$1914+0x0000007001a3db40.1698424623.call 12
+ru.study.rates.adapter.CbrRateSource.lambda$load$0 12
+ru.study.rates.adapter.CbrClient.parse 11
+ru.study.rates.repository.RateRepository.findByKey 10
+ru.study.rates.service.RateCollectionService.collect 6
+ru.study.rates.service.RateCollectionService$$SpringCGLIB$$0.collect 6
+ru.study.rates.web.RateController.collect 6
+ru.study.rates.adapter.CbrRateSource$$Lambda$1916+0x0000007001a3f068.934882012.call 5
+ru.study.rates.adapter.CbrRateSource.lambda$load$1 5
+ru.study.rates.domain.CollectRates.collect 4
+ru.study.rates.service.Stage.close 3
+ru.study.rates.repository.RateRepository$$SpringCGLIB$$0.saveAll 2
+ru.study.rates.config.HexagonalConfig.lambda$collectRates$1 2
+ru.study.rates.config.HexagonalConfig$$Lambda$1315+0x000000700181f440.2146670074.publish 2
+ru.study.rates.adapter.JdbcRatePublisher.publish 2
+ru.study.rates.repository.RateRepository.saveAll 2
+ru.study.rates.adapter.JdbcRatePublisher$$SpringCGLIB$$0.publish 2
+ru.study.rates.service.RateCollectionService$$SpringCGLIB$$0.validateDate 1
+ru.study.rates.repository.RateRepository.lambda$static$1 1
+ru.study.rates.config.HexagonalConfig.lambda$collectRates$0 1

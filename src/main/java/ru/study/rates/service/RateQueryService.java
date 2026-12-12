@@ -30,12 +30,12 @@ public class RateQueryService {
         if (!"asc".equals(direction) && !"desc".equals(direction)) {
             throw new IllegalArgumentException("direction: asc или desc");
         }
+        if (currency != null) return List.copyOf(repository.findByKey(date, currency));
         if ("desc".equals(direction)) {
             comparator = comparator.reversed();
         }
         // JDBC работает в одном потоке; в parallelStream передаём отсоединённые immutable records.
         return repository.findByDate(date).parallelStream()
-                .filter(rate -> currency == null || rate.currency() == currency)
                 .sorted(comparator.thenComparing(rate -> rate.currency().name()))
                 .toList();
     }

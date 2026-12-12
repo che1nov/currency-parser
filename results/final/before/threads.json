@@ -1,0 +1,140 @@
+{
+  "states": {
+    "RUNNABLE": 10,
+    "WAITING": 17,
+    "TIMED_WAITING": 22
+  },
+  "threads": [
+    {
+      "name": "collection-journal",
+      "state": "TIMED_WAITING",
+      "frames": [
+        "jdk.internal.misc.Unsafe.park",
+        "java.util.concurrent.locks.LockSupport.parkNanos",
+        "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos",
+        "java.util.concurrent.ArrayBlockingQueue.poll",
+        "ru.study.rates.adapter.CollectionJournal.run",
+        "java.lang.Thread.run"
+      ]
+    },
+    {
+      "name": "http-nio-127.0.0.1-18120-exec-1",
+      "state": "TIMED_WAITING",
+      "frames": [
+        "jdk.internal.misc.Unsafe.park",
+        "java.util.concurrent.locks.LockSupport.parkNanos",
+        "java.util.concurrent.FutureTask.awaitDone",
+        "java.util.concurrent.FutureTask.get",
+        "ru.study.rates.adapter.CbrRateSource.await",
+        "ru.study.rates.adapter.CbrRateSource.load",
+        "ru.study.rates.config.HexagonalConfig.lambda$collectRates$0",
+        "ru.study.rates.config.HexagonalConfig$$Lambda$1312/0x000000a801819b68.load",
+        "ru.study.rates.domain.CollectRates.collect",
+        "ru.study.rates.service.RateCollectionService.collect",
+        "jdk.internal.reflect.GeneratedMethodAccessor68.invoke",
+        "jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke",
+        "java.lang.reflect.Method.invoke",
+        "org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection",
+        "org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint",
+        "org.springframework.aop.framework.ReflectiveMethodInvocation.proceed",
+        "org.springframework.cache.interceptor.CacheInterceptor.lambda$invoke$0",
+        "org.springframework.cache.interceptor.CacheInterceptor$$Lambda$1888/0x000000a801a25f18.invoke",
+        "org.springframework.cache.interceptor.CacheAspectSupport.invokeOperation",
+        "org.springframework.cache.interceptor.CacheAspectSupport.evaluate",
+        "org.springframework.cache.interceptor.CacheAspectSupport.execute",
+        "org.springframework.cache.interceptor.CacheAspectSupport.execute",
+        "org.springframework.cache.interceptor.CacheInterceptor.invoke",
+        "org.springframework.aop.framework.ReflectiveMethodInvocation.proceed",
+        "org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept"
+      ]
+    },
+    {
+      "name": "cbr-worker-1",
+      "state": "WAITING",
+      "frames": [
+        "jdk.internal.misc.Unsafe.park",
+        "java.util.concurrent.locks.LockSupport.park",
+        "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block",
+        "java.util.concurrent.ForkJoinPool.unmanagedBlock",
+        "java.util.concurrent.ForkJoinPool.managedBlock",
+        "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await",
+        "java.util.concurrent.ArrayBlockingQueue.take",
+        "java.util.concurrent.ThreadPoolExecutor.getTask",
+        "java.util.concurrent.ThreadPoolExecutor.runWorker",
+        "java.util.concurrent.ThreadPoolExecutor$Worker.run",
+        "java.lang.Thread.run"
+      ]
+    },
+    {
+      "name": "cbr-worker-2",
+      "state": "WAITING",
+      "frames": [
+        "jdk.internal.misc.Unsafe.park",
+        "java.util.concurrent.locks.LockSupport.park",
+        "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode.block",
+        "java.util.concurrent.ForkJoinPool.unmanagedBlock",
+        "java.util.concurrent.ForkJoinPool.managedBlock",
+        "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await",
+        "java.util.concurrent.ArrayBlockingQueue.take",
+        "java.util.concurrent.ThreadPoolExecutor.getTask",
+        "java.util.concurrent.ThreadPoolExecutor.runWorker",
+        "java.util.concurrent.ThreadPoolExecutor$Worker.run",
+        "java.lang.Thread.run"
+      ]
+    },
+    {
+      "name": "cbr-worker-3",
+      "state": "WAITING",
+      "frames": [
+        "jdk.internal.misc.Unsafe.park",
+        "java.util.concurrent.locks.LockSupport.park",
+        "java.util.concurrent.CompletableFuture$Signaller.block",
+        "java.util.concurrent.ForkJoinPool.unmanagedBlock",
+        "java.util.concurrent.ForkJoinPool.managedBlock",
+        "java.util.concurrent.CompletableFuture.waitingGet",
+        "java.util.concurrent.CompletableFuture.get",
+        "org.springframework.http.client.JdkClientHttpRequest.executeInternal",
+        "org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal",
+        "org.springframework.http.client.AbstractClientHttpRequest.execute",
+        "org.springframework.web.client.RestTemplate.doExecute",
+        "org.springframework.web.client.RestTemplate.execute",
+        "ru.study.rates.adapter.CbrClient.fetch",
+        "ru.study.rates.adapter.CbrRateSource.lambda$load$1",
+        "ru.study.rates.adapter.CbrRateSource$$Lambda$1911/0x000000a801a32888.call",
+        "io.opentelemetry.context.Context.lambda$wrap$2",
+        "io.opentelemetry.context.Context$$Lambda$1910/0x000000a801a378d0.call",
+        "java.util.concurrent.FutureTask.run",
+        "java.util.concurrent.ThreadPoolExecutor.runWorker",
+        "java.util.concurrent.ThreadPoolExecutor$Worker.run",
+        "java.lang.Thread.run"
+      ]
+    },
+    {
+      "name": "cbr-worker-4",
+      "state": "WAITING",
+      "frames": [
+        "jdk.internal.misc.Unsafe.park",
+        "java.util.concurrent.locks.LockSupport.park",
+        "java.util.concurrent.CompletableFuture$Signaller.block",
+        "java.util.concurrent.ForkJoinPool.unmanagedBlock",
+        "java.util.concurrent.ForkJoinPool.managedBlock",
+        "java.util.concurrent.CompletableFuture.waitingGet",
+        "java.util.concurrent.CompletableFuture.get",
+        "org.springframework.http.client.JdkClientHttpRequest.executeInternal",
+        "org.springframework.http.client.AbstractStreamingClientHttpRequest.executeInternal",
+        "org.springframework.http.client.AbstractClientHttpRequest.execute",
+        "org.springframework.web.client.RestTemplate.doExecute",
+        "org.springframework.web.client.RestTemplate.execute",
+        "ru.study.rates.adapter.CbrClient.fetch",
+        "ru.study.rates.adapter.CbrRateSource.lambda$load$0",
+        "ru.study.rates.adapter.CbrRateSource$$Lambda$1909/0x000000a801a37288.call",
+        "io.opentelemetry.context.Context.lambda$wrap$2",
+        "io.opentelemetry.context.Context$$Lambda$1910/0x000000a801a378d0.call",
+        "java.util.concurrent.FutureTask.run",
+        "java.util.concurrent.ThreadPoolExecutor.runWorker",
+        "java.util.concurrent.ThreadPoolExecutor$Worker.run",
+        "java.lang.Thread.run"
+      ]
+    }
+  ]
+}

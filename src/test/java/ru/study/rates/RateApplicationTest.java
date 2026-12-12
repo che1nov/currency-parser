@@ -180,6 +180,65 @@ class RateApplicationTest {
     }
 
     @Test
+    void twoIndependentDatesUseFourWorkersAndRejectAThird() throws Exception {
+        var started = new CountDownLatch(4);
+        var release = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            started.countDown();
+            if (!release.await(5, TimeUnit.SECONDS)) throw new AssertionError("Workers not released");
+            return snapshot(invocation.getArgument(0), "100");
+        }).when(client).fetch(any());
+        var callers = Executors.newFixedThreadPool(2);
+        try {
+            var a = callers.submit(() -> collector.collect(DATE, null));
+            var b = callers.submit(() -> collector.collect(DATE.minusDays(1), null));
+            assertThat(started.await(3, TimeUnit.SECONDS)).isTrue();
+            assertThatThrownBy(() -> collector.collect(DATE.minusDays(2), null))
+                    .isInstanceOf(ru.study.rates.service.CollectionBusyException.class);
+            release.countDown();
+            assertThat(a.get(5, TimeUnit.SECONDS)).hasSize(5);
+            assertThat(b.get(5, TimeUnit.SECONDS)).hasSize(5);
+            assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM currency_rate", Integer.class)).isEqualTo(10);
+        } finally {
+            release.countDown();
+            callers.shutdownNow();
+        }
+    }
+
+    @Autowired io.micrometer.core.instrument.MeterRegistry meters;
+
+    @Test
+    void recordsOnlyCommittedRowsAndSeparatesFailures() throws Exception {
+        double success = meters.counter("rates.collections", "outcome", "success").count();
+        double errors = meters.counter("rates.collections", "outcome", "error").count();
+        var rows = meters.counter("rates.rows.committed");
+        double initial = rows.count();
+        var timer = meters.timer("rates.parse");
+        long count = timer.count();
+        collect().andExpect(status().isOk());
+        doThrow(new DataIntegrityViolationException("rollback")).when(repository).saveAll(anyList());
+        collect().andExpect(status().isServiceUnavailable());
+        assertThat(rows.count() - initial).isEqualTo(5);
+        assertThat(meters.counter("rates.collections", "outcome", "success").count() - success).isEqualTo(1);
+        assertThat(meters.counter("rates.collections", "outcome", "error").count() - errors).isEqualTo(1);
+        assertThat(timer.count() - count).isEqualTo(2);
+    }
+
+    @Test
+    void lookupUsesOneIndexedQueryOnCacheMiss() throws Exception {
+        collect().andExpect(status().isOk());
+        var sql = "SELECT * FROM currency_rate WHERE requested_date = ? AND currency = ?";
+        String plan = jdbc.queryForObject("EXPLAIN ANALYZE " + sql, String.class, DATE, "USD");
+        assertThat(plan).containsIgnoringCase("PRIMARY_KEY");
+        System.out.println("Rate lookup plan: " + plan);
+        long reads = repository.readCount();
+        mvc.perform(get("/answer").param("date", DATE.toString()).param("currency", "USD"))
+                .andExpect(jsonPath("$.length()").value(1));
+        assertThat(repository.readCount() - reads).isEqualTo(1);
+        verify(repository).findByKey(DATE, Currency.USD);
+    }
+
+    @Test
     void computesZeroChangeWhenSameRatesApplyOnBothDays() throws Exception {
         var unchanged = snapshot(DATE.minusDays(2), "100");
         doReturn(unchanged).when(client).fetch(any());

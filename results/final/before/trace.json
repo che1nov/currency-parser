@@ -1,0 +1,1019 @@
+{
+  "data": [
+    {
+      "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+      "spans": [
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "1bc072dda0a67a03",
+          "operationName": "MERGE performance.currency_rate",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "8e126866978e09f3"
+            }
+          ],
+          "startTime": 1797048104430586,
+          "duration": 424,
+          "tags": [
+            {
+              "key": "db.connection_string",
+              "type": "string",
+              "value": "h2:mem:"
+            },
+            {
+              "key": "db.name",
+              "type": "string",
+              "value": "performance"
+            },
+            {
+              "key": "db.operation",
+              "type": "string",
+              "value": "MERGE"
+            },
+            {
+              "key": "db.sql.table",
+              "type": "string",
+              "value": "currency_rate"
+            },
+            {
+              "key": "db.statement",
+              "type": "string",
+              "value": "MERGE INTO currency_rate (requested_date, currency, name, effective_date, previous_effective_date, rate, previous_rate, change_amount, change_percent, fetched_at) KEY (requested_date, currency) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
+            },
+            {
+              "key": "db.system",
+              "type": "string",
+              "value": "h2"
+            },
+            {
+              "key": "db.user",
+              "type": "string",
+              "value": "sa"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "io.opentelemetry.jdbc"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "2.15.0-alpha"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 37
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "http-nio-127.0.0.1-18120-exec-8"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "98f437e66dbf3785",
+          "operationName": "source.http",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "24ac40fbe728883d"
+            }
+          ],
+          "startTime": 1797048104415024,
+          "duration": 14714,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 43
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "cbr-worker-1"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "4385823edf73a5cc",
+          "operationName": "source.http",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "24ac40fbe728883d"
+            }
+          ],
+          "startTime": 1797048104415042,
+          "duration": 15136,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 44
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "cbr-worker-2"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "24ac40fbe728883d",
+          "operationName": "rates.load",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "1b75515b29d35ce5"
+            }
+          ],
+          "startTime": 1797048104414987,
+          "duration": 15489,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 37
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "http-nio-127.0.0.1-18120-exec-8"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "8e126866978e09f3",
+          "operationName": "rates.commit",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "1b75515b29d35ce5"
+            }
+          ],
+          "startTime": 1797048104430503,
+          "duration": 552,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 37
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "http-nio-127.0.0.1-18120-exec-8"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "b90182ed59a23820",
+          "operationName": "GET",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "4385823edf73a5cc"
+            }
+          ],
+          "startTime": 1797048104415057,
+          "duration": 15043,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "io.opentelemetry.java-http-client"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "2.15.0-alpha"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 18121
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 44
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "cbr-worker-2"
+            },
+            {
+              "key": "url.full",
+              "type": "string",
+              "value": "http://127.0.0.1:18121/snapshot?date_req=04/03/2024"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "ecde083948cf39df",
+          "operationName": "rates.snapshot",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "1b75515b29d35ce5"
+            }
+          ],
+          "startTime": 1797048104431062,
+          "duration": 480,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 37
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "http-nio-127.0.0.1-18120-exec-8"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "eb927af6360296ac",
+          "operationName": "POST /api/collect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "0123456789abcdef"
+            }
+          ],
+          "startTime": 1797048104414728,
+          "duration": 17026,
+          "tags": [
+            {
+              "key": "client.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "POST"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/api/collect"
+            },
+            {
+              "key": "network.peer.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "network.peer.port",
+              "type": "int64",
+              "value": 52260
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "io.opentelemetry.tomcat-10.0"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "2.15.0-alpha"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 18120
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 37
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "http-nio-127.0.0.1-18120-exec-8"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/api/collect"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "Python-urllib/3.9"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": [
+            "invalid parent span IDs=0123456789abcdef; skipping clock skew adjustment"
+          ]
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "67dd050ee2140186",
+          "operationName": "feed.snapshot",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "1ba6d7d954d69a16"
+            }
+          ],
+          "startTime": 1797048104415389,
+          "duration": 13958,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "quote-feed"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 21
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "pool-3-thread-2"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "abaa39032c59c844",
+          "operationName": "source.xml",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "24ac40fbe728883d"
+            }
+          ],
+          "startTime": 1797048104429751,
+          "duration": 462,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 43
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "cbr-worker-1"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "1ba6d7d954d69a16",
+          "operationName": "GET",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "98f437e66dbf3785"
+            }
+          ],
+          "startTime": 1797048104415052,
+          "duration": 14506,
+          "tags": [
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "io.opentelemetry.java-http-client"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "2.15.0-alpha"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 18121
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "client"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 43
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "cbr-worker-1"
+            },
+            {
+              "key": "url.full",
+              "type": "string",
+              "value": "http://127.0.0.1:18121/snapshot?date_req=05/03/2024"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "8ea8413eac613223",
+          "operationName": "GET /snapshot",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "1ba6d7d954d69a16"
+            }
+          ],
+          "startTime": 1797048104415372,
+          "duration": 14028,
+          "tags": [
+            {
+              "key": "client.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/snapshot"
+            },
+            {
+              "key": "network.peer.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "network.peer.port",
+              "type": "int64",
+              "value": 51752
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "io.opentelemetry.java-http-server"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "2.15.0-alpha"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 18121
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 21
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "pool-3-thread-2"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/snapshot"
+            },
+            {
+              "key": "url.query",
+              "type": "string",
+              "value": "date_req=05/03/2024"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "Java-http-client/17.0.19"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "dc1fd9ac5cc2c163",
+          "operationName": "feed.snapshot",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "b90182ed59a23820"
+            }
+          ],
+          "startTime": 1797048104415389,
+          "duration": 14504,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "quote-feed"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 20
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "pool-3-thread-1"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "07f1e5f7ec9f1944",
+          "operationName": "source.xml",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "24ac40fbe728883d"
+            }
+          ],
+          "startTime": 1797048104430185,
+          "duration": 273,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 44
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "cbr-worker-2"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "52628dad001efee6",
+          "operationName": "CollectRates.calculate",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "1b75515b29d35ce5"
+            }
+          ],
+          "startTime": 1797048104430490,
+          "duration": 12,
+          "tags": [
+            {
+              "key": "code.function",
+              "type": "string",
+              "value": "calculate"
+            },
+            {
+              "key": "code.namespace",
+              "type": "string",
+              "value": "ru.study.rates.domain.CollectRates"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "io.opentelemetry.methods"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "2.15.0-alpha"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 37
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "http-nio-127.0.0.1-18120-exec-8"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "1b75515b29d35ce5",
+          "operationName": "rates.collect",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "eb927af6360296ac"
+            }
+          ],
+          "startTime": 1797048104414975,
+          "duration": 16585,
+          "tags": [
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "currency-parser"
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "internal"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 37
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "http-nio-127.0.0.1-18120-exec-8"
+            }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+          "spanID": "c4a6b257e5c5357c",
+          "operationName": "GET /snapshot",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "95f8a9b0f84dd785c71ccf025b6cb1dc",
+              "spanID": "b90182ed59a23820"
+            }
+          ],
+          "startTime": 1797048104415372,
+          "duration": 14547,
+          "tags": [
+            {
+              "key": "client.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "http.request.method",
+              "type": "string",
+              "value": "GET"
+            },
+            {
+              "key": "http.response.status_code",
+              "type": "int64",
+              "value": 200
+            },
+            {
+              "key": "http.route",
+              "type": "string",
+              "value": "/snapshot"
+            },
+            {
+              "key": "network.peer.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "network.peer.port",
+              "type": "int64",
+              "value": 51751
+            },
+            {
+              "key": "network.protocol.version",
+              "type": "string",
+              "value": "1.1"
+            },
+            {
+              "key": "otel.scope.name",
+              "type": "string",
+              "value": "io.opentelemetry.java-http-server"
+            },
+            {
+              "key": "otel.scope.version",
+              "type": "string",
+              "value": "2.15.0-alpha"
+            },
+            {
+              "key": "server.address",
+              "type": "string",
+              "value": "127.0.0.1"
+            },
+            {
+              "key": "server.port",
+              "type": "int64",
+              "value": 18121
+            },
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "server"
+            },
+            {
+              "key": "thread.id",
+              "type": "int64",
+              "value": 20
+            },
+            {
+              "key": "thread.name",
+              "type": "string",
+              "value": "pool-3-thread-1"
+            },
+            {
+              "key": "url.path",
+              "type": "string",
+              "value": "/snapshot"
+            },
+            {
+              "key": "url.query",
+              "type": "string",
+              "value": "date_req=04/03/2024"
+            },
+            {
+              "key": "url.scheme",
+              "type": "string",
+              "value": "http"
+            },
+            {
+              "key": "user_agent.original",
+              "type": "string",
+              "value": "Java-http-client/17.0.19"
+            }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "rates",
+          "tags": []
+        },
+        "p2": {
+          "serviceName": "quote-feed",
+          "tags": []
+        }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

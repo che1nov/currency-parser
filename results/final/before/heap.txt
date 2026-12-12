@@ -1,0 +1,12 @@
+byte[] 139519 13159360
+java.lang.String 128321 3079704
+java.util.concurrent.ConcurrentHashMap$Node 58308 1865856
+java.lang.reflect.Method 19819 1744072
+java.lang.Object[] 26421 1685680
+java.util.LinkedHashMap$Entry 38843 1553720
+int[] 10608 1272704
+java.util.HashMap$Node[] 15454 1256064
+java.util.LinkedHashMap 18881 1057336
+java.util.concurrent.ConcurrentHashMap$Node[] 731 839856
+char[] 6496 837432
+java.util.HashMap$Node 19563 626016

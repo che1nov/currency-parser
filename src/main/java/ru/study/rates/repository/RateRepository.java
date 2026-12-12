@@ -6,6 +6,7 @@ import java.time.ZoneOffset;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
 import ru.study.rates.model.Currency;
 import ru.study.rates.model.CurrencyRate;
@@ -40,15 +41,23 @@ public class RateRepository {
 
     public List<CurrencyRate> findByDate(LocalDate date) {
         readCount.incrementAndGet();
-        return jdbc.query("SELECT * FROM currency_rate WHERE requested_date = ?", (rs, row) ->
+        return jdbc.query("SELECT * FROM currency_rate WHERE requested_date = ?", MAPPER, date);
+    }
+
+    public List<CurrencyRate> findByKey(LocalDate date, Currency currency) {
+        readCount.incrementAndGet();
+        return jdbc.query("SELECT * FROM currency_rate WHERE requested_date = ? AND currency = ?",
+                MAPPER, date, currency.name());
+    }
+
+    private static final RowMapper<CurrencyRate> MAPPER = (rs, row) ->
                 new CurrencyRate(rs.getObject("requested_date", LocalDate.class),
                         Currency.valueOf(rs.getString("currency")), rs.getString("name"),
                         rs.getObject("effective_date", LocalDate.class),
                         rs.getObject("previous_effective_date", LocalDate.class),
                         rs.getBigDecimal("rate"), rs.getBigDecimal("previous_rate"),
                         rs.getBigDecimal("change_amount"), rs.getBigDecimal("change_percent"),
-                        rs.getObject("fetched_at", OffsetDateTime.class).toInstant()), date);
-    }
+                        rs.getObject("fetched_at", OffsetDateTime.class).toInstant());
 
     public long readCount() { return readCount.get(); }
 }

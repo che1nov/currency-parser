@@ -1,0 +1,27 @@
+JVM CPU fraction DoubleSummaryStatistics{count=34, sum=4,636835, min=0,097500, average=0,136378, max=0,230198}
+Execution samples 139
+ru.study.rates.adapter.CbrClient.fetch 37
+ru.study.rates.adapter.CbrClient.parse 26
+ru.study.rates.adapter.CbrRateSource.lambda$load$0 24
+ru.study.rates.adapter.CbrRateSource$$Lambda$1909+0x000000a801a37288.847830675.call 24
+ru.study.rates.adapter.CbrRateSource$$Lambda$1911+0x000000a801a32888.1200608251.call 13
+ru.study.rates.adapter.CbrRateSource.lambda$load$1 13
+ru.study.rates.web.RateController.answer 9
+ru.study.rates.service.RateQueryService$$SpringCGLIB$$0.find 8
+ru.study.rates.service.RateQueryService.find 4
+ru.study.rates.repository.RateRepository$$SpringCGLIB$$0.findByDate 4
+ru.study.rates.service.RateCollectionService$$SpringCGLIB$$0.collect 4
+ru.study.rates.web.RateController.collect 4
+ru.study.rates.service.RateCollectionService.collect 3
+ru.study.rates.repository.RateRepository.findByDate 3
+ru.study.rates.service.RateCollectionService.saveSnapshot 2
+ru.study.rates.adapter.CbrClient.lambda$fetch$0 2
+ru.study.rates.service.Stage.close 2
+ru.study.rates.adapter.FileRateStore.save 2
+ru.study.rates.adapter.CbrClient$$Lambda$1912+0x000000a801a32668.229340576.extractData 2
+ru.study.rates.service.Stage.<init> 1
+ru.study.rates.repository.RateRepository.lambda$findByDate$1 1
+ru.study.rates.model.Currency.valueOf 1
+ru.study.rates.domain.CollectRates.collect 1
+ru.study.rates.domain.CollectRates.calculate 1
+ru.study.rates.repository.RateRepository$$Lambda$2177+0x000000a801aaede0.1561406045.mapRow 1

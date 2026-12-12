@@ -120,7 +120,7 @@ try:
                                for t in threads if t['threadName'].startswith(('cbr-worker','collection-journal'))
                                or any('ru.study.rates.' in f['className'] for f in t['stackTrace'])][:20]})
     assert test.wait(timeout=80)==0
-    jcmd('JFR.stop','name=load','filename='+str((work/'load.jfr').resolve()))
+    jcmd('JFR.stop','name=load','filename='+str(work/'load.jfr'))
     after = metrics()
     save('metrics',{'start':before,'end':after})
     jtl = work/'load.jtl'
@@ -135,13 +135,16 @@ try:
     print('trace',trace,flush=True)
     (work/'trace-id').write_text(trace)
     time.sleep(2)
-    save('trace',get('http://127.0.0.1:16687/api/traces/'+trace))
+    trace_data = get('http://127.0.0.1:16687/api/traces/'+trace)
+    for service in trace_data['data'][0]['processes'].values():
+        service['tags'] = []
+    save('trace',trace_data)
     (out/'stages.log.txt').write_text('\n'.join(line.split('stage=',1)[1] for line in
         (work/'rates.log').read_text().splitlines() if 'stage=' in line and trace in line)+'\n')
     with urllib.request.urlopen(base+'/actuator/prometheus') as response:
         (out/'prometheus.txt').write_text('\n'.join(s for s in response.read().decode().splitlines()
             if s.startswith('rates_'))+'\n')
-    jcmd('GC.heap_dump',str((work/'rates.hprof').resolve()))
+    jcmd('GC.heap_dump',str(work/'rates.hprof'))
     with (out/'heap.txt').open('w') as f:
         sp.run(['java','-Xmx768m','-cp',str(work)+os.pathsep+str(heap),'HeapSummary',
                 str(work/'rates.hprof')],stdout=f,check=True)

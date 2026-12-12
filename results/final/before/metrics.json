@@ -1,0 +1,600 @@
+{
+  "start": {
+    "rates.collections": {
+      "name": "rates.collections",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 367.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "outcome",
+          "values": [
+            "error",
+            "success"
+          ]
+        }
+      ]
+    },
+    "rates.collections.rejected": {
+      "name": "rates.collections.rejected",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 305.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.rows.committed": {
+      "name": "rates.rows.committed",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 1830.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.parse": {
+      "name": "rates.parse",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 367.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 6.489083865
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.222154666
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.collections?tag=outcome:success": {
+      "name": "rates.collections",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 366.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.collections?tag=outcome:error": {
+      "name": "rates.collections",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 1.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "http.server.requests?tag=uri:/answer": {
+      "name": "http.server.requests",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 7802.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 2.087948255
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.03432825
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "exception",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "method",
+          "values": [
+            "GET"
+          ]
+        },
+        {
+          "tag": "error",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "outcome",
+          "values": [
+            "SUCCESS"
+          ]
+        },
+        {
+          "tag": "status",
+          "values": [
+            "200"
+          ]
+        }
+      ]
+    },
+    "http.server.requests?tag=uri:/api/collect": {
+      "name": "http.server.requests",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 672.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 6.798090185
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.2432435
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "exception",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "method",
+          "values": [
+            "POST"
+          ]
+        },
+        {
+          "tag": "error",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "outcome",
+          "values": [
+            "CLIENT_ERROR",
+            "SERVER_ERROR",
+            "SUCCESS"
+          ]
+        },
+        {
+          "tag": "status",
+          "values": [
+            "409",
+            "200",
+            "502"
+          ]
+        }
+      ]
+    },
+    "process.cpu.usage": {
+      "name": "process.cpu.usage",
+      "description": "The \"recent cpu usage\" for the Java Virtual Machine process",
+      "measurements": [
+        {
+          "statistic": "VALUE",
+          "value": 0.07410954140185173
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "jvm.gc.pause": {
+      "name": "jvm.gc.pause",
+      "description": "Time spent in GC pause",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 17.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 0.038
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.003
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "cause",
+          "values": [
+            "G1 Evacuation Pause"
+          ]
+        },
+        {
+          "tag": "action",
+          "values": [
+            "end of minor GC"
+          ]
+        },
+        {
+          "tag": "gc",
+          "values": [
+            "G1 Young Generation"
+          ]
+        }
+      ]
+    }
+  },
+  "end": {
+    "rates.collections": {
+      "name": "rates.collections",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 1692.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "outcome",
+          "values": [
+            "error",
+            "success"
+          ]
+        }
+      ]
+    },
+    "rates.collections.rejected": {
+      "name": "rates.collections.rejected",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 1545.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.rows.committed": {
+      "name": "rates.rows.committed",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 8455.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.parse": {
+      "name": "rates.parse",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 1692.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 28.806376084
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.222154666
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.collections?tag=outcome:success": {
+      "name": "rates.collections",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 1691.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "rates.collections?tag=outcome:error": {
+      "name": "rates.collections",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 1.0
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "http.server.requests?tag=uri:/answer": {
+      "name": "http.server.requests",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 39249.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 6.406901714
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.03432825
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "exception",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "method",
+          "values": [
+            "GET"
+          ]
+        },
+        {
+          "tag": "error",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "outcome",
+          "values": [
+            "SUCCESS"
+          ]
+        },
+        {
+          "tag": "status",
+          "values": [
+            "200"
+          ]
+        }
+      ]
+    },
+    "http.server.requests?tag=uri:/api/collect": {
+      "name": "http.server.requests",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 3237.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 29.836097735
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.2432435
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "exception",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "method",
+          "values": [
+            "POST"
+          ]
+        },
+        {
+          "tag": "error",
+          "values": [
+            "none"
+          ]
+        },
+        {
+          "tag": "outcome",
+          "values": [
+            "CLIENT_ERROR",
+            "SERVER_ERROR",
+            "SUCCESS"
+          ]
+        },
+        {
+          "tag": "status",
+          "values": [
+            "409",
+            "200",
+            "502"
+          ]
+        }
+      ]
+    },
+    "process.cpu.usage": {
+      "name": "process.cpu.usage",
+      "description": "The \"recent cpu usage\" for the Java Virtual Machine process",
+      "measurements": [
+        {
+          "statistic": "VALUE",
+          "value": 0.10649207117249873
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        }
+      ]
+    },
+    "jvm.gc.pause": {
+      "name": "jvm.gc.pause",
+      "description": "Time spent in GC pause",
+      "baseUnit": "seconds",
+      "measurements": [
+        {
+          "statistic": "COUNT",
+          "value": 67.0
+        },
+        {
+          "statistic": "TOTAL_TIME",
+          "value": 0.093
+        },
+        {
+          "statistic": "MAX",
+          "value": 0.003
+        }
+      ],
+      "availableTags": [
+        {
+          "tag": "phase",
+          "values": [
+            "before"
+          ]
+        },
+        {
+          "tag": "cause",
+          "values": [
+            "G1 Evacuation Pause"
+          ]
+        },
+        {
+          "tag": "action",
+          "values": [
+            "end of minor GC"
+          ]
+        },
+        {
+          "tag": "gc",
+          "values": [
+            "G1 Young Generation"
+          ]
+        }
+      ]
+    }
+  }
+}
