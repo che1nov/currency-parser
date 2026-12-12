@@ -1,0 +1,609 @@
+{
+  "java": "openjdk version \"17.0.19\" 2026-04-21 LTS",
+  "system": "Darwin",
+  "arch": "arm64",
+  "flags": [
+    "-Xms32m",
+    "-Xmx128m",
+    "-XX:+UseSerialGC"
+  ],
+  "recordBytes": 64,
+  "blockBytes": 65536,
+  "seed": 42,
+  "warmupRows": [
+    4096,
+    4096
+  ],
+  "order": [
+    [
+      "RAF",
+      "CHANNEL",
+      "MAPPED"
+    ],
+    [
+      "RAF",
+      "MAPPED",
+      "CHANNEL"
+    ],
+    [
+      "CHANNEL",
+      "RAF",
+      "MAPPED"
+    ],
+    [
+      "CHANNEL",
+      "MAPPED",
+      "RAF"
+    ],
+    [
+      "MAPPED",
+      "RAF",
+      "CHANNEL"
+    ],
+    [
+      "MAPPED",
+      "CHANNEL",
+      "RAF"
+    ]
+  ],
+  "sizes": {
+    "10000": {
+      "data": {
+        "bytes": 640000,
+        "sha256": "5e082e186eafc1c2ed812a825149d0c8a26d5e64af445ccd093825969c09341a",
+        "crc32": 2317249089,
+        "shuffledCrc32": 3489583732
+      },
+      "runs": {
+        "RAF": [
+          {
+            "writeNs": 4605209,
+            "flushNs": 4398542,
+            "sequentialNs": 119750,
+            "randomNs": 6560458,
+            "heapBytes": 2940632,
+            "rssBytes": 43745280
+          },
+          {
+            "writeNs": 2680084,
+            "flushNs": 2494959,
+            "sequentialNs": 130833,
+            "randomNs": 6691833,
+            "heapBytes": 2940632,
+            "rssBytes": 43843584
+          },
+          {
+            "writeNs": 4026541,
+            "flushNs": 3638375,
+            "sequentialNs": 231334,
+            "randomNs": 7205541,
+            "heapBytes": 2940632,
+            "rssBytes": 43991040
+          },
+          {
+            "writeNs": 4124834,
+            "flushNs": 3917500,
+            "sequentialNs": 137750,
+            "randomNs": 6506291,
+            "heapBytes": 2940632,
+            "rssBytes": 43958272
+          },
+          {
+            "writeNs": 3709458,
+            "flushNs": 3498541,
+            "sequentialNs": 142792,
+            "randomNs": 6593292,
+            "heapBytes": 2940632,
+            "rssBytes": 43876352
+          },
+          {
+            "writeNs": 4484625,
+            "flushNs": 4284417,
+            "sequentialNs": 128041,
+            "randomNs": 6592875,
+            "heapBytes": 2940632,
+            "rssBytes": 43810816
+          }
+        ],
+        "CHANNEL": [
+          {
+            "writeNs": 4102167,
+            "flushNs": 3840917,
+            "sequentialNs": 101291,
+            "randomNs": 3977500,
+            "heapBytes": 2940528,
+            "rssBytes": 48726016
+          },
+          {
+            "writeNs": 4477292,
+            "flushNs": 4230333,
+            "sequentialNs": 103292,
+            "randomNs": 4037458,
+            "heapBytes": 2940528,
+            "rssBytes": 48693248
+          },
+          {
+            "writeNs": 4227959,
+            "flushNs": 3843875,
+            "sequentialNs": 327708,
+            "randomNs": 5704042,
+            "heapBytes": 2940496,
+            "rssBytes": 49152000
+          },
+          {
+            "writeNs": 4346833,
+            "flushNs": 4142625,
+            "sequentialNs": 119792,
+            "randomNs": 4043166,
+            "heapBytes": 2940528,
+            "rssBytes": 48693248
+          },
+          {
+            "writeNs": 3694291,
+            "flushNs": 3466958,
+            "sequentialNs": 124917,
+            "randomNs": 4027667,
+            "heapBytes": 2940528,
+            "rssBytes": 48693248
+          },
+          {
+            "writeNs": 4272625,
+            "flushNs": 3994709,
+            "sequentialNs": 119375,
+            "randomNs": 5147916,
+            "heapBytes": 2940496,
+            "rssBytes": 49266688
+          }
+        ],
+        "MAPPED": [
+          {
+            "writeNs": 4234500,
+            "flushNs": 3973625,
+            "sequentialNs": 101166,
+            "randomNs": 458667,
+            "heapBytes": 3006840,
+            "rssBytes": 47464448
+          },
+          {
+            "writeNs": 3234333,
+            "flushNs": 3000791,
+            "sequentialNs": 79917,
+            "randomNs": 468833,
+            "heapBytes": 3006808,
+            "rssBytes": 47644672
+          },
+          {
+            "writeNs": 4283875,
+            "flushNs": 4007625,
+            "sequentialNs": 83208,
+            "randomNs": 388250,
+            "heapBytes": 3006840,
+            "rssBytes": 47382528
+          },
+          {
+            "writeNs": 4140708,
+            "flushNs": 3866000,
+            "sequentialNs": 94334,
+            "randomNs": 361375,
+            "heapBytes": 3006808,
+            "rssBytes": 47398912
+          },
+          {
+            "writeNs": 4161834,
+            "flushNs": 3933500,
+            "sequentialNs": 81375,
+            "randomNs": 360583,
+            "heapBytes": 3006840,
+            "rssBytes": 47677440
+          },
+          {
+            "writeNs": 5192625,
+            "flushNs": 4922208,
+            "sequentialNs": 81959,
+            "randomNs": 441833,
+            "heapBytes": 3006840,
+            "rssBytes": 47661056
+          }
+        ]
+      },
+      "medians": {
+        "RAF": {
+          "writeNs": 4075687.5,
+          "flushNs": 3777937.5,
+          "sequentialNs": 134291.5,
+          "randomNs": 6593083.5,
+          "heapBytes": 2940632.0,
+          "rssBytes": 43859968.0
+        },
+        "CHANNEL": {
+          "writeNs": 4250292.0,
+          "flushNs": 3919292.0,
+          "sequentialNs": 119583.5,
+          "randomNs": 4040312.0,
+          "heapBytes": 2940528.0,
+          "rssBytes": 48709632.0
+        },
+        "MAPPED": {
+          "writeNs": 4198167.0,
+          "flushNs": 3953562.5,
+          "sequentialNs": 82583.5,
+          "randomNs": 415041.5,
+          "heapBytes": 3006840.0,
+          "rssBytes": 47554560.0
+        }
+      }
+    },
+    "50000": {
+      "data": {
+        "bytes": 3200000,
+        "sha256": "3c9033d1402cc1f130a21de7f85b5c9efda3d8e51d989efd4ece80a3674b11c6",
+        "crc32": 3357844663,
+        "shuffledCrc32": 1793107059
+      },
+      "runs": {
+        "RAF": [
+          {
+            "writeNs": 5433792,
+            "flushNs": 4842667,
+            "sequentialNs": 521291,
+            "randomNs": 34561292,
+            "heapBytes": 5660488,
+            "rssBytes": 47824896
+          },
+          {
+            "writeNs": 4984041,
+            "flushNs": 4396291,
+            "sequentialNs": 510917,
+            "randomNs": 33941792,
+            "heapBytes": 5660632,
+            "rssBytes": 47923200
+          },
+          {
+            "writeNs": 5037083,
+            "flushNs": 4499625,
+            "sequentialNs": 502500,
+            "randomNs": 34331292,
+            "heapBytes": 5660632,
+            "rssBytes": 47890432
+          },
+          {
+            "writeNs": 5044750,
+            "flushNs": 4486834,
+            "sequentialNs": 518041,
+            "randomNs": 34343000,
+            "heapBytes": 5660632,
+            "rssBytes": 47906816
+          },
+          {
+            "writeNs": 5142000,
+            "flushNs": 4568459,
+            "sequentialNs": 527875,
+            "randomNs": 35034625,
+            "heapBytes": 5660488,
+            "rssBytes": 47906816
+          },
+          {
+            "writeNs": 5274375,
+            "flushNs": 4602583,
+            "sequentialNs": 561917,
+            "randomNs": 36010666,
+            "heapBytes": 5660488,
+            "rssBytes": 48005120
+          }
+        ],
+        "CHANNEL": [
+          {
+            "writeNs": 5708208,
+            "flushNs": 5105375,
+            "sequentialNs": 530833,
+            "randomNs": 20164750,
+            "heapBytes": 5660528,
+            "rssBytes": 52133888
+          },
+          {
+            "writeNs": 5315625,
+            "flushNs": 4607041,
+            "sequentialNs": 511292,
+            "randomNs": 22004583,
+            "heapBytes": 5660528,
+            "rssBytes": 52002816
+          },
+          {
+            "writeNs": 4964875,
+            "flushNs": 4280750,
+            "sequentialNs": 505125,
+            "randomNs": 20276584,
+            "heapBytes": 5660528,
+            "rssBytes": 51953664
+          },
+          {
+            "writeNs": 5296000,
+            "flushNs": 4637833,
+            "sequentialNs": 558917,
+            "randomNs": 20084958,
+            "heapBytes": 5660528,
+            "rssBytes": 52101120
+          },
+          {
+            "writeNs": 4939708,
+            "flushNs": 4230792,
+            "sequentialNs": 590250,
+            "randomNs": 21866083,
+            "heapBytes": 5660496,
+            "rssBytes": 52150272
+          },
+          {
+            "writeNs": 5541333,
+            "flushNs": 4872833,
+            "sequentialNs": 521833,
+            "randomNs": 23003000,
+            "heapBytes": 5660528,
+            "rssBytes": 52068352
+          }
+        ],
+        "MAPPED": [
+          {
+            "writeNs": 4884625,
+            "flushNs": 4383625,
+            "sequentialNs": 437458,
+            "randomNs": 2049333,
+            "heapBytes": 5726808,
+            "rssBytes": 53084160
+          },
+          {
+            "writeNs": 5583083,
+            "flushNs": 4997333,
+            "sequentialNs": 380875,
+            "randomNs": 2093083,
+            "heapBytes": 5726808,
+            "rssBytes": 52936704
+          },
+          {
+            "writeNs": 4930333,
+            "flushNs": 4426917,
+            "sequentialNs": 428792,
+            "randomNs": 1908208,
+            "heapBytes": 5726808,
+            "rssBytes": 53035008
+          },
+          {
+            "writeNs": 5429083,
+            "flushNs": 4930625,
+            "sequentialNs": 409209,
+            "randomNs": 1917833,
+            "heapBytes": 5726808,
+            "rssBytes": 53149696
+          },
+          {
+            "writeNs": 5101666,
+            "flushNs": 4553583,
+            "sequentialNs": 392000,
+            "randomNs": 2040917,
+            "heapBytes": 5726840,
+            "rssBytes": 53166080
+          },
+          {
+            "writeNs": 5832667,
+            "flushNs": 5155250,
+            "sequentialNs": 414125,
+            "randomNs": 2054750,
+            "heapBytes": 5726808,
+            "rssBytes": 53018624
+          }
+        ]
+      },
+      "medians": {
+        "RAF": {
+          "writeNs": 5093375.0,
+          "flushNs": 4534042.0,
+          "sequentialNs": 519666.0,
+          "randomNs": 34452146.0,
+          "heapBytes": 5660560.0,
+          "rssBytes": 47906816.0
+        },
+        "CHANNEL": {
+          "writeNs": 5305812.5,
+          "flushNs": 4622437.0,
+          "sequentialNs": 526333.0,
+          "randomNs": 21071333.5,
+          "heapBytes": 5660528.0,
+          "rssBytes": 52084736.0
+        },
+        "MAPPED": {
+          "writeNs": 5265374.5,
+          "flushNs": 4742104.0,
+          "sequentialNs": 411667.0,
+          "randomNs": 2045125.0,
+          "heapBytes": 5726808.0,
+          "rssBytes": 53059584.0
+        }
+      }
+    },
+    "100000": {
+      "data": {
+        "bytes": 6400000,
+        "sha256": "b87f2ecc884304ef09c445928ad52a53477937e1f15538e92c1d5a4b99d5894c",
+        "crc32": 342963859,
+        "shuffledCrc32": 1482648646
+      },
+      "runs": {
+        "RAF": [
+          {
+            "writeNs": 8056166,
+            "flushNs": 6069291,
+            "sequentialNs": 1049875,
+            "randomNs": 68145959,
+            "heapBytes": 8595064,
+            "rssBytes": 57901056
+          },
+          {
+            "writeNs": 8762750,
+            "flushNs": 7580209,
+            "sequentialNs": 1084416,
+            "randomNs": 90768792,
+            "heapBytes": 8595064,
+            "rssBytes": 57917440
+          },
+          {
+            "writeNs": 9079708,
+            "flushNs": 8025000,
+            "sequentialNs": 1142792,
+            "randomNs": 68839916,
+            "heapBytes": 8594920,
+            "rssBytes": 57950208
+          },
+          {
+            "writeNs": 7412875,
+            "flushNs": 6242916,
+            "sequentialNs": 1138250,
+            "randomNs": 74389000,
+            "heapBytes": 8595064,
+            "rssBytes": 57950208
+          },
+          {
+            "writeNs": 6949916,
+            "flushNs": 5786083,
+            "sequentialNs": 1063667,
+            "randomNs": 69525333,
+            "heapBytes": 8595064,
+            "rssBytes": 57966592
+          },
+          {
+            "writeNs": 7189875,
+            "flushNs": 6095583,
+            "sequentialNs": 1089375,
+            "randomNs": 69140584,
+            "heapBytes": 8595064,
+            "rssBytes": 57999360
+          }
+        ],
+        "CHANNEL": [
+          {
+            "writeNs": 11614167,
+            "flushNs": 10067209,
+            "sequentialNs": 1059375,
+            "randomNs": 40910041,
+            "heapBytes": 8594960,
+            "rssBytes": 62046208
+          },
+          {
+            "writeNs": 9991208,
+            "flushNs": 8820958,
+            "sequentialNs": 1111458,
+            "randomNs": 38072375,
+            "heapBytes": 8594928,
+            "rssBytes": 62144512
+          },
+          {
+            "writeNs": 13526625,
+            "flushNs": 11966417,
+            "sequentialNs": 1093458,
+            "randomNs": 38626625,
+            "heapBytes": 8594960,
+            "rssBytes": 62078976
+          },
+          {
+            "writeNs": 7688125,
+            "flushNs": 6433792,
+            "sequentialNs": 1171875,
+            "randomNs": 39821000,
+            "heapBytes": 8594960,
+            "rssBytes": 62046208
+          },
+          {
+            "writeNs": 7489875,
+            "flushNs": 6003250,
+            "sequentialNs": 1052250,
+            "randomNs": 38042416,
+            "heapBytes": 8594960,
+            "rssBytes": 62029824
+          },
+          {
+            "writeNs": 6880792,
+            "flushNs": 5564333,
+            "sequentialNs": 1205125,
+            "randomNs": 36666833,
+            "heapBytes": 8594960,
+            "rssBytes": 61931520
+          }
+        ],
+        "MAPPED": [
+          {
+            "writeNs": 9428042,
+            "flushNs": 8301292,
+            "sequentialNs": 862750,
+            "randomNs": 4300042,
+            "heapBytes": 8661240,
+            "rssBytes": 65945600
+          },
+          {
+            "writeNs": 7929792,
+            "flushNs": 6429667,
+            "sequentialNs": 795000,
+            "randomNs": 3837208,
+            "heapBytes": 8661272,
+            "rssBytes": 65617920
+          },
+          {
+            "writeNs": 7401250,
+            "flushNs": 6253875,
+            "sequentialNs": 810625,
+            "randomNs": 3785916,
+            "heapBytes": 8661272,
+            "rssBytes": 65830912
+          },
+          {
+            "writeNs": 7679000,
+            "flushNs": 6518875,
+            "sequentialNs": 837291,
+            "randomNs": 4497834,
+            "heapBytes": 8661272,
+            "rssBytes": 65863680
+          },
+          {
+            "writeNs": 9144709,
+            "flushNs": 6770334,
+            "sequentialNs": 813208,
+            "randomNs": 3697125,
+            "heapBytes": 8661272,
+            "rssBytes": 65404928
+          },
+          {
+            "writeNs": 7360375,
+            "flushNs": 6223292,
+            "sequentialNs": 799542,
+            "randomNs": 4152833,
+            "heapBytes": 8661240,
+            "rssBytes": 65585152
+          }
+        ]
+      },
+      "medians": {
+        "RAF": {
+          "writeNs": 7734520.5,
+          "flushNs": 6169249.5,
+          "sequentialNs": 1086895.5,
+          "randomNs": 69332958.5,
+          "heapBytes": 8595064.0,
+          "rssBytes": 57950208.0
+        },
+        "CHANNEL": {
+          "writeNs": 8839666.5,
+          "flushNs": 7627375.0,
+          "sequentialNs": 1102458.0,
+          "randomNs": 38349500.0,
+          "heapBytes": 8594960.0,
+          "rssBytes": 62046208.0
+        },
+        "MAPPED": {
+          "writeNs": 7804396.0,
+          "flushNs": 6474271.0,
+          "sequentialNs": 811916.5,
+          "randomNs": 3995020.5,
+          "heapBytes": 8661272.0,
+          "rssBytes": 65724416.0
+        }
+      }
+    }
+  }
+}
