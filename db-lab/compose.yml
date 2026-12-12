@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rates_lab
+      POSTGRES_USER: rates
+      POSTGRES_PASSWORD: ${LAB_PASSWORD:?run scripts/measure_databases.py}
+    ports: ["127.0.0.1::5432"]
+    cpus: 2
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rates -d rates_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 45
+  mongo:
+    image: mongo:7
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: rates
+      MONGO_INITDB_ROOT_PASSWORD: ${LAB_PASSWORD:?run scripts/measure_databases.py}
+    ports: ["127.0.0.1::27017"]
+    cpus: 2
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok'"]
+      interval: 2s
+      timeout: 5s
+      retries: 45

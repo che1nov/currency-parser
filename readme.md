@@ -12,6 +12,8 @@ Spring Boot MVC приложение на Java 17. Получает официа
 
 [Отчёт по теме 7: Hexagonal Architecture](report/hexagonal.md).
 
+[Отчёт по теме 8. PostgreSQL и MongoDB](report/databases.md) · [Запуск сравнения](#db-lab).
+
 ## Запуск для преподавателя
 
 Нужна **Java 17 или новее**, свободный порт **8080** и доступ к `https://www.cbr.ru`. Установка БД, регистрация, ключи API и изменение конфигурации не требуются.
@@ -214,6 +216,19 @@ python3 scripts/verify_hexagonal.py
 ```
 
 Скрипт самостоятельно запускает и останавливает изолированный экземпляр: REST на 18088, gRPC на 19090, временные файлы и H2 в памяти. Проверяет сохранение в H2, совпадение REST/gRPC и обработку ошибок. Также проверяет интерфейс в браузере и обновляет скриншот. Для использования установленного Chromium вместо браузера Playwright передайте `--browser /полный/путь/к/Chromium`. Результаты сохраняются в [results/hexagonal](results/hexagonal).
+
+<a id="db-lab"></a>
+## PostgreSQL и MongoDB — тема 8
+
+Для повторения замеров скачайте [исходники со стендом](https://github.com/che1nov/currency-parser/archive/refs/heads/main.zip) или клонируйте репозиторий. Из каталога с `pom.xml` выполните команду при запущенном Docker с Compose v2. Нужны JDK 17, Maven и Python 3.9+.
+
+```sh
+python3 scripts/measure_databases.py
+```
+
+[Скрипт](scripts/measure_databases.py) поднимает [две временные базы](db-lab/compose.yml) на случайных локальных портах и запускает профиль Maven `db-lab`. [Интеграционный тест](db-lab/src/ru/study/dblab/DatabaseComparisonIT.java) вставляет новые записи, сверяет число курсов и поля прочитанных объектов, сохраняет задержки, пропускную способность и сведения об индексах в [measurements.json](results/databases/measurements.json). При повторном запуске этот файл обновляется. После теста скрипт удаляет созданные контейнеры и их тома.
+
+Стенд использует модель `CurrencyRate` парсера и отдельные адаптеры для сравнения баз. Обычный запуск приложения и `mvn clean verify` используют H2 и не требуют Docker.
 
 ## Последовательность проверки
 
