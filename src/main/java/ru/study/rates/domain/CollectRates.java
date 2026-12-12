@@ -28,6 +28,12 @@ public final class CollectRates {
     public List<CurrencyRate> collect(LocalDate date) {
         validateDate(date);
         var pair = source.load(date);
+        var result = calculate(date, pair);
+        publisher.publish(result);
+        return result;
+    }
+
+    private List<CurrencyRate> calculate(LocalDate date, RateSource.Snapshots pair) {
         if (pair == null) throw new SourceException("Источник не вернул снимки курсов");
         validateSnapshot(pair.current(), date);
         validateSnapshot(pair.previous(), date.minusDays(1));
@@ -43,9 +49,7 @@ public final class CollectRates {
                     pair.previous().effectiveDate(), current.rublesPerUnit(), previous.rublesPerUnit(),
                     change, percent, fetchedAt));
         }
-        var result = List.copyOf(rates);
-        publisher.publish(result);
-        return result;
+        return List.copyOf(rates);
     }
 
     public void validateDate(LocalDate date) {

@@ -33,9 +33,21 @@ public class CbrClient {
             .withResolverStyle(ResolverStyle.STRICT);
     private static final Logger log = LoggerFactory.getLogger(CbrClient.class);
     private final RestTemplate restTemplate;
+    private final boolean replay;
 
     public CbrClient(RestTemplate cbrRestTemplate) {
+        this(cbrRestTemplate, false);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public CbrClient(RestTemplate cbrRestTemplate,
+                     @org.springframework.beans.factory.annotation.Value("${collector.replay:false}") boolean replay) {
         this.restTemplate = cbrRestTemplate;
+        this.replay = replay;
+    }
+
+    public String sourceDescription() {
+        return replay ? "local:synthetic-xml" : SOURCE_URL;
     }
 
     // URL пользователя выбирает поддерживаемый источник; сетевой адрес всегда фиксирован.
@@ -60,10 +72,12 @@ public class CbrClient {
     }
 
     public RateSnapshot fetch(LocalDate date) {
-        var uri = URI.create(XML_URL + "?date_req=" + REQUEST_DATE.format(date));
+        var uri = URI.create((replay ? "http://127.0.0.1:18121/snapshot" : XML_URL) + "?date_req=" + REQUEST_DATE.format(date));
         log.info("Fetching CBR rates date={}", date);
         try {
-            byte[] body = restTemplate.execute(uri, HttpMethod.GET, null, response -> {
+            byte[] body;
+            try (var stage = new ru.study.rates.service.Stage("source.http")) {
+                body = restTemplate.execute(uri, HttpMethod.GET, null, response -> {
                 if (!response.getStatusCode().is2xxSuccessful()) {
                     throw new SourceException("ЦБ РФ вернул неожиданный HTTP-статус");
                 }
@@ -73,7 +87,10 @@ public class CbrClient {
                 }
                 return bytes;
             });
-            return parse(body, date);
+            }
+            try (var stage = new ru.study.rates.service.Stage("source.xml")) {
+                return parse(body, date);
+            }
         } catch (SourceException ex) {
             throw ex;
         } catch (Exception ex) {
@@ -81,7 +98,7 @@ public class CbrClient {
         }
     }
 
-    private RateSnapshot parse(byte[] xml, LocalDate requestedDate) throws Exception {
+    RateSnapshot parse(byte[] xml, LocalDate requestedDate) throws Exception {
         var factory = DocumentBuilderFactory.newInstance();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature("http://xml.org/sax/features/external-general-entities", false);

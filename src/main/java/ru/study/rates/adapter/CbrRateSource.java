@@ -23,8 +23,8 @@ public final class CbrRateSource implements RateSource {
         var futures = new ArrayList<Future<RateSnapshot>>(2);
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(15);
         try {
-            futures.add(executor.submit(() -> client.fetch(date)));
-            futures.add(executor.submit(() -> client.fetch(date.minusDays(1))));
+            futures.add(executor.submit(io.opentelemetry.context.Context.current().wrap(() -> client.fetch(date))));
+            futures.add(executor.submit(io.opentelemetry.context.Context.current().wrap(() -> client.fetch(date.minusDays(1)))));
             return new Snapshots(await(futures.get(0), deadline), await(futures.get(1), deadline));
         } finally {
             futures.forEach(future -> { if (!future.isDone()) future.cancel(true); });

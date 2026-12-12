@@ -37,6 +37,14 @@ public class HexagonalConfig {
     }
     @Bean
     CollectRates collectRates(RateSource source, RateResultPublisher publisher, Clock clock) {
-        return new CollectRates(source, publisher, clock);
+        return new CollectRates(date -> {
+            try (var stage = new ru.study.rates.service.Stage("rates.load")) {
+                return source.load(date);
+            }
+        }, rates -> {
+            try (var stage = new ru.study.rates.service.Stage("rates.commit")) {
+                publisher.publish(rates);
+            }
+        }, clock);
     }
 }

@@ -1,5 +1,7 @@
 package ru.study.rates.service;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import java.io.IOException;
 import java.time.Clock;
 import java.time.Instant;
@@ -22,6 +24,7 @@ import ru.study.rates.model.CurrencyRate;
 @Service
 public class RateCollectionService {
     private static final Logger log = LoggerFactory.getLogger(RateCollectionService.class);
+    private final MeterRegistry meters;
     private final CbrClient client;
     private final CollectRates useCase;
     private final String sourceMode;
@@ -32,10 +35,17 @@ public class RateCollectionService {
     private final AtomicReference<CollectionStatus> status = new AtomicReference<>(
             new CollectionStatus("IDLE", null, null, null, null, 0, null, null));
 
-    public RateCollectionService(CbrClient client, CollectRates useCase, Clock clock,
+    public RateCollectionService(MeterRegistry meters, CbrClient client, CollectRates useCase, Clock clock,
                                  FileRateStore fileStore, CollectionJournal journal,
                                  @Value("${collector.source:cbr}") String sourceMode) {
+        this.meters = meters;
         this.client = client;
+        for (String outcome : List.of("success", "error")) {
+            meters.counter("rates.collections", "outcome", outcome);
+        }
+        meters.counter("rates.rows.committed");
+        meters.counter("rates.collections.rejected");
+        Timer.builder("rates.parse").publishPercentileHistogram().register(meters);
         this.useCase = useCase;
         this.clock = clock;
         this.fileStore = fileStore;
@@ -52,16 +62,23 @@ public class RateCollectionService {
         }
         if ("cbr".equals(sourceMode)) client.validateSource(sourceUrl);
         if (!collectionLock.tryLock()) {
+            meters.counter("rates.collections.rejected").increment();
             throw new CollectionBusyException();
         }
+        var sample = Timer.start(meters);
         var startedAt = clock.instant();
         var lastSuccess = status.get().lastSuccessAt();
         status.set(new CollectionStatus("RUNNING", date, startedAt, null, lastSuccess, 0, null, null));
-        try {
+        try (var stage = new Stage("rates.collect")) {
             log.info("Collecting rates date={}", date);
             journal.record(startedAt, "STARTED", date, 0);
             var rates = useCase.collect(date);
-            String snapshotError = saveSnapshot(date, rates);
+            meters.counter("rates.rows.committed").increment(rates.size());
+            String snapshotError;
+            try (var snapshot = new Stage("rates.snapshot")) {
+                snapshotError = saveSnapshot(date, rates);
+            }
+            meters.counter("rates.collections", "outcome", "success").increment();
             var completedAt = clock.instant();
             status.set(new CollectionStatus("SUCCEEDED", date, startedAt, completedAt, completedAt,
                     rates.size(), null, snapshotError));
@@ -69,6 +86,7 @@ public class RateCollectionService {
             log.info("Rates saved date={} count={}", date, rates.size());
             return rates;
         } catch (RuntimeException ex) {
+            meters.counter("rates.collections", "outcome", "error").increment();
             String message = ex instanceof SourceException ? ex.getMessage() : "Не удалось сохранить курсы";
             status.set(new CollectionStatus("FAILED", date, startedAt, clock.instant(), lastSuccess, 0, message, null));
             journal.record(clock.instant(), "FAILED", date, 0);
@@ -76,6 +94,7 @@ public class RateCollectionService {
             throw ex;
         } finally {
             collectionLock.unlock();
+            sample.stop(meters.timer("rates.parse"));
         }
     }
 
@@ -102,7 +121,7 @@ public class RateCollectionService {
     public void validateDate(LocalDate date) { useCase.validateDate(date); }
 
     public String sourceDescription() {
-        return "file".equals(sourceMode) ? "file:configured-directory (учебные данные в file-demo)" : CbrClient.SOURCE_URL;
+        return "file".equals(sourceMode) ? "file:configured-directory (учебные данные в file-demo)" : client.sourceDescription();
     }
 
     public record CollectionStatus(String state, LocalDate date, Instant startedAt, Instant completedAt,

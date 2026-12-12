@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValCurs Date="05.03.2024">
+  <Valute><CharCode>AUD</CharCode><Nominal>1</Nominal><Name>AUD</Name><Value>30,1250</Value></Valute>
+  <Valute><CharCode>AZN</CharCode><Nominal>1</Nominal><Name>AZN</Name><Value>31,1250</Value></Valute>
+  <Valute><CharCode>GBP</CharCode><Nominal>1</Nominal><Name>Фунт стерлингов</Name><Value>32,1250</Value></Valute>
+  <Valute><CharCode>AMD</CharCode><Nominal>1</Nominal><Name>AMD</Name><Value>33,1250</Value></Valute>
+  <Valute><CharCode>BYN</CharCode><Nominal>1</Nominal><Name>BYN</Name><Value>34,1250</Value></Valute>
+  <Valute><CharCode>BGN</CharCode><Nominal>1</Nominal><Name>BGN</Name><Value>35,1250</Value></Valute>
+  <Valute><CharCode>BRL</CharCode><Nominal>1</Nominal><Name>BRL</Name><Value>36,1250</Value></Valute>
+  <Valute><CharCode>HUF</CharCode><Nominal>1</Nominal><Name>HUF</Name><Value>37,1250</Value></Valute>
+  <Valute><CharCode>VND</CharCode><Nominal>1</Nominal><Name>VND</Name><Value>38,1250</Value></Valute>
+  <Valute><CharCode>HKD</CharCode><Nominal>1</Nominal><Name>HKD</Name><Value>39,1250</Value></Valute>
+  <Valute><CharCode>GEL</CharCode><Nominal>1</Nominal><Name>GEL</Name><Value>40,1250</Value></Valute>
+  <Valute><CharCode>DKK</CharCode><Nominal>1</Nominal><Name>DKK</Name><Value>41,1250</Value></Valute>
+  <Valute><CharCode>AED</CharCode><Nominal>1</Nominal><Name>AED</Name><Value>42,1250</Value></Valute>
+  <Valute><CharCode>USD</CharCode><Nominal>1</Nominal><Name>Доллар США</Name><Value>43,1250</Value></Valute>
+  <Valute><CharCode>EUR</CharCode><Nominal>1</Nominal><Name>Евро</Name><Value>44,1250</Value></Valute>
+  <Valute><CharCode>EGP</CharCode><Nominal>1</Nominal><Name>EGP</Name><Value>45,1250</Value></Valute>
+  <Valute><CharCode>INR</CharCode><Nominal>1</Nominal><Name>INR</Name><Value>46,1250</Value></Valute>
+  <Valute><CharCode>IDR</CharCode><Nominal>1</Nominal><Name>IDR</Name><Value>47,1250</Value></Valute>
+  <Valute><CharCode>KZT</CharCode><Nominal>1</Nominal><Name>KZT</Name><Value>48,1250</Value></Valute>
+  <Valute><CharCode>CAD</CharCode><Nominal>1</Nominal><Name>CAD</Name><Value>49,1250</Value></Valute>
+  <Valute><CharCode>QAR</CharCode><Nominal>1</Nominal><Name>QAR</Name><Value>50,1250</Value></Valute>
+  <Valute><CharCode>KGS</CharCode><Nominal>1</Nominal><Name>KGS</Name><Value>51,1250</Value></Valute>
+  <Valute><CharCode>CNY</CharCode><Nominal>1</Nominal><Name>Юань</Name><Value>52,1250</Value></Valute>
+  <Valute><CharCode>MDL</CharCode><Nominal>1</Nominal><Name>MDL</Name><Value>53,1250</Value></Valute>
+  <Valute><CharCode>NZD</CharCode><Nominal>1</Nominal><Name>NZD</Name><Value>54,1250</Value></Valute>
+  <Valute><CharCode>NOK</CharCode><Nominal>1</Nominal><Name>NOK</Name><Value>55,1250</Value></Valute>
+  <Valute><CharCode>PLN</CharCode><Nominal>1</Nominal><Name>PLN</Name><Value>56,1250</Value></Valute>
+  <Valute><CharCode>RON</CharCode><Nominal>1</Nominal><Name>RON</Name><Value>57,1250</Value></Valute>
+  <Valute><CharCode>SGD</CharCode><Nominal>1</Nominal><Name>SGD</Name><Value>58,1250</Value></Valute>
+  <Valute><CharCode>TJS</CharCode><Nominal>1</Nominal><Name>TJS</Name><Value>59,1250</Value></Valute>
+  <Valute><CharCode>THB</CharCode><Nominal>1</Nominal><Name>THB</Name><Value>60,1250</Value></Valute>
+  <Valute><CharCode>TRY</CharCode><Nominal>1</Nominal><Name>TRY</Name><Value>61,1250</Value></Valute>
+  <Valute><CharCode>TMT</CharCode><Nominal>1</Nominal><Name>TMT</Name><Value>62,1250</Value></Valute>
+  <Valute><CharCode>UZS</CharCode><Nominal>1</Nominal><Name>UZS</Name><Value>63,1250</Value></Valute>
+  <Valute><CharCode>UAH</CharCode><Nominal>1</Nominal><Name>UAH</Name><Value>64,1250</Value></Valute>
+  <Valute><CharCode>CZK</CharCode><Nominal>1</Nominal><Name>CZK</Name><Value>65,1250</Value></Valute>
+  <Valute><CharCode>SEK</CharCode><Nominal>1</Nominal><Name>SEK</Name><Value>66,1250</Value></Valute>
+  <Valute><CharCode>CHF</CharCode><Nominal>1</Nominal><Name>CHF</Name><Value>67,1250</Value></Valute>
+  <Valute><CharCode>RSD</CharCode><Nominal>1</Nominal><Name>RSD</Name><Value>68,1250</Value></Valute>
+  <Valute><CharCode>ZAR</CharCode><Nominal>1</Nominal><Name>ZAR</Name><Value>69,1250</Value></Valute>
+  <Valute><CharCode>KRW</CharCode><Nominal>1</Nominal><Name>KRW</Name><Value>70,1250</Value></Valute>
+  <Valute><CharCode>JPY</CharCode><Nominal>100</Nominal><Name>Иена</Name><Value>71,1250</Value></Valute>
+</ValCurs>
